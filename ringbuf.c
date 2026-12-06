@@ -59,10 +59,9 @@ uint8_t write_buffer(RingBuffer *rb, uint8_t value)
 
     rb->buffer[rb->head] = value;
 /*
- * Bitwise AND is faster than modulo on many MCUs
- * because it avoids division.
- * This works correctly only when BUFFER_SIZE
- * is a power of 2.
+ * Bitwise AND can avoid division operations
+ * and is useful for efficient indexing on MCUs.
+ * This method works when BUFFER_SIZE is a power of 2.
  */
     rb->head = (rb->head + 1U) & (BUFFER_SIZE - 1U);
 
@@ -82,10 +81,9 @@ uint8_t read_buffer(RingBuffer *rb, uint8_t *value)
 
     *value = rb->buffer[rb->tail];
 /*
- * Bitwise AND is faster than modulo on many MCUs
- * because it avoids division.
- * This works correctly only when BUFFER_SIZE
- * is a power of 2.
+ * Bitwise AND can avoid division operations
+ * and is useful for efficient indexing on MCUs.
+ * This method works when BUFFER_SIZE is a power of 2.
  */
     rb->tail = (rb->tail + 1U) & (BUFFER_SIZE - 1U);
 
