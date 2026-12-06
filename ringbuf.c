@@ -58,7 +58,12 @@ uint8_t write_buffer(RingBuffer *rb, uint8_t value)
     }
 
     rb->buffer[rb->head] = value;
-
+/*
+ * Bitwise AND is faster than modulo on many MCUs
+ * because it avoids division.
+ * This works correctly only when BUFFER_SIZE
+ * is a power of 2.
+ */
     rb->head = (rb->head + 1U) & (BUFFER_SIZE - 1U);
 
     rb->count++;
@@ -76,7 +81,12 @@ uint8_t read_buffer(RingBuffer *rb, uint8_t *value)
     }
 
     *value = rb->buffer[rb->tail];
-
+/*
+ * Bitwise AND is faster than modulo on many MCUs
+ * because it avoids division.
+ * This works correctly only when BUFFER_SIZE
+ * is a power of 2.
+ */
     rb->tail = (rb->tail + 1U) & (BUFFER_SIZE - 1U);
 
     rb->count--;
@@ -163,7 +173,7 @@ int main(void)
     if (is_empty(&rb))
         printf("\nBuffer is EMPTY\n");
 
-    /* Step 6: Try reading when empty */
+    /* Try reading when empty */
     printf("\nReading when buffer is empty:\n");
 
     if (!read_buffer(&rb, &data))
